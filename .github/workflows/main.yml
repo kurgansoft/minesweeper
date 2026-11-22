@@ -10,12 +10,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: zulu
-          java-version: 19
+          java-version: 21
           cache: sbt
       - name: Setup sbt
         uses: sbt/setup-sbt@v1
@@ -28,7 +28,7 @@ jobs:
       - name: Moving static assets to the 'artifact' folder
         run: mv src/main/resources/* ./artifact
       - name: Uploading the artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: artifact/
 
